@@ -6,4 +6,4 @@ MultiWiFi, https://www.usenix.org/node/188945, is a technology that allows an 80
 
 [[images/multiwifi.png]]
 
-IEEE 802.11 Standard defines the Power Save protocol between an AP and a STA and the messages exchanged between AP<->STA. The algorithm for Multi-WiFi Power Save will be backward-compatible with existing solutions and will use the same messages defined in the IEEE802.11 standard (e.g.: NULL frame, frames with PS bit set/unset).
+IEEE 802.11 Standard defines the Power Save protocol between an AP and a STA and the messages exchanged between AP<->STA. The algorithm that we develop for Multi-WiFi Power Save will be backward-compatible with existing solutions and will use the same messages defined in the IEEE802.11 standard (e.g.: NULL frame, frames with PS bit set/unset).
