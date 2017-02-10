@@ -6,3 +6,5 @@ MultiWiFi, https://www.usenix.org/node/188945, is a technology that allows an 80
 
 [[images/multiwifi.png]]
 
+The main problem of using MultiWiFi on mobile devices is the energy consumption: the existing solutions offers Power Save support only for one virtual interface so once the second virtual interface is added, the driver disables automatically the Power Save Support.
+
