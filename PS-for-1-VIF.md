@@ -1,1 +1,3 @@
 ## Power Save Support for one virtual interface
+
+Power Save Support from ath9k_htc driver is buggy: RX wake-up is not properly implemented (see also commit 9f49133bd247578eb7616b3cd29705784f93e145). When there is no data transmitted, the WiFi card is put to sleep. However, hardware timers should wake up the card to receive management frames (BEACONs). Instead, there is a mac80211 software timer that detects 7 beacon lost and wake up the card.
