@@ -27,7 +27,9 @@ Also, we can observe the wrong sleep behavior by analyzing a Power Monitor Captu
 
 [[images/ps_nok_single.png]]
 
+If we correctly arm the hardware timers ([commit](https://github.com/doru91/linux-stable/commit/9f49133bd247578eb7616b3cd29705784f93e145)), WiFi card wakes up each 100ms: 
 
+[[images/ps_ok_single.png]]
 
 
 
