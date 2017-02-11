@@ -29,7 +29,7 @@ Also, we can observe the wrong sleep behavior by analyzing a Power Monitor Captu
 
 ### Solution
 
-If we correctly arm the hardware timers ([commit](https://github.com/doru91/linux-stable/commit/9f49133bd247578eb7616b3cd29705784f93e145)), WiFi card wakes up each 100ms: 
+If we correctly arm the hardware timers ([commit](https://github.com/doru91/linux-stable/commit/9f49133bd247578eb7616b3cd29705784f93e145)), WiFi card wakes up each 100ms. [Wireshark captures](https://drive.google.com/open?id=0B5SBH08PU_ChbUdfeGh3d2t6a1k) show that the client receives each beacon and once the corresponding bit is set in the Partial Virtual Bitmap, the client sends a NULL frame to the AP announcing it that is awake.
 
 [[images/ps_ok_single.png]]
 
