@@ -1,4 +1,4 @@
-## Power Save support for two virtual interfaces
+1. 1. ## Power Save support for two virtual interfaces
 
 ath9k_htc does not have PS support for multiple interfaces. Once the second virtual interface is created, PS is automatically disabled and the card is always in the 'AWAKE' state:
 
@@ -29,7 +29,8 @@ the locking scheme.
 
 ### ath9k_htc algorithm
 
-ath9k_htc: add PS support
+[ath9k_htc: add PS support](https://github.com/doru91/linux-stable/commit/5bc013caa8986d7e870cd6c50578e1091d38c8ff)
+
 Power Save support for ath9k_htc is centered around waking up the card
 for RX traffic. This is achieved using hardware timers that are armed
 each time we receive a beacon from one of the APs.
