@@ -21,6 +21,10 @@ Start a connection between the WiFi dongle and the AP (wpa_supplicant), enable p
 
 DTIM count = 2 so the client should wake up at most 200ms (according to the IEEE802.11 specification). However, the client sleeps around 700ms before waking up.
 
+Also, we can observe the wrong sleep behavior by analyzing a Power Monitor Capture. The capture is taken without ping traffic, just management traffic:
+
+[[images/ps_nok_single.png]]
+
 
 
 
