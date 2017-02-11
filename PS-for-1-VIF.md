@@ -12,9 +12,11 @@ Power Save Support from ath9k_htc driver is buggy: RX wake-up is not properly im
 Start a connection between the WiFi dongle and the AP (wpa_supplicant), enable power save mode (iw wlanX set power save on), start pinging the AP at 1 ms intervals then capture the WiFi packets using Wireshark in monitor mode. Let's analayze [this capture](https://drive.google.com/open?id=0B5SBH08PU_CheUFNS25mRExZQ3c):
 * time 110.49, packet 7573: client sends a ping request 
 * time 110.59, packet 7579: client sends a NULL frame announcing that it will enter PS mode
-* time 110.79, packet 7587; time 110.89, packet 7591; time 111.00, packet 7594; time 111.10, packet 7597; time 111.20, packet 7599; time 111.30, packet 7602; time 111.40, packet 7605: beacon frames from the AP, announcing the client that it has buffered data: the corresponding bit from the Partial Virtual Bitmap is set 
+* time 110.79, packet 7587; time 110.89, packet 7591; time 111.00, packet 7594; time 111.10, packet 7597; time 111.20, packet 7599; time 111.30, packet 7602; time 111.40, packet 7605: beacon frames from the AP, announcing the client that it has buffered data: the corresponding bit from the Partial Virtual Bitmap is set
+[[images/pvm.png]] 
 * time 111.48, packet 7607: client sends a new ping request and announce the AP that is has woken up
 * time 111.48, packet 7611: AP sends a ping reply
+
 
 
 
