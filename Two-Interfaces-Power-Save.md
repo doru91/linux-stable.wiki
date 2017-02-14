@@ -50,8 +50,8 @@ Bugs:
 
 **Test bed**
 * WiFi Dongle: [TP-LINK TL-WN722N](http://www.tp-link.com/us/products/details/cat-5520_TL-WN722N.html)
-* AP1: [TP-LINK Archer C2] (http://www.tp-link.com.au/products/details/cat-9_Archer-C2.html), DTIM count = 2, beacon interval = 100ms, DHCP: 192.168.0.0/24
-* AP2: Android Wi-Fi Hotsport from a Nexus5 smartphone running CM13, 802.11n, DTIM count = 2, beacon interval = 100ms, DHCP: 192.168.43.0/24
+* AP1: [TP-LINK Archer C2] (http://www.tp-link.com.au/products/details/cat-9_Archer-C2.html), DTIM count = 2, beacon interval = 100ms, DHCP: 192.168.0.0/24, SSID: 2.4_mptcp, Password: iarbaeverde
+* AP2: Android Wi-Fi Hotsport from a Nexus5 smartphone running CM13, 802.11n, DTIM count = 2, beacon interval = 100ms, DHCP: 192.168.43.0/24, SSID: AndroidAP, Password: iarbaeverde
 * Power Monitor: [Monsoon](https://www.msoon.com/LabEquipment/PowerMonitor/)
 
 **Scenario**
@@ -72,5 +72,13 @@ Bugs:
 **Result interpretation**
 
 * Bug #3: According to the dmesg log, around second 625, the Power Monitor devices shows that the WiFi card exits PS mode and stays in the AWAKE state all the time. However, after second 625 the dmesg log shows that the hardware timers are correctly armed and there are quiet periods when there is no RX traffic.
+
+Power Monitor capture before second 625:
+
+
+
+
+
+
 
 
