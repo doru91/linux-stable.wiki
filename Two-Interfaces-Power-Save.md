@@ -47,3 +47,10 @@ Bugs:
 2. The WiFi card should wake up at each 200ms for AP1 and each 200ms for AP2 (for catching beacons with the DTIM bit set). DTIM, TIM and nextbtt hardware timers are armed with these values but there are cases when we miss some beacons. That's because we don't have a good estimation for the TSF of the last received beacon. Maybe we could use a register from AR9271 that holds the TSF of the last received becon?
     
 3. After a time, the Power Monitor device shows that the card exists PS Mode but the dmesg logs shows that the card still captures traffic according to the hardware timers (e.g.: there are quiet periods when no data is received, still the power consumption of the card is high, as if PS mode would be disabled).
+
+In order to reproduce bug #3 I used the following test bed:
+* WiFi Dongle: [TP-LINK TL-WN722N](http://www.tp-link.com/us/products/details/cat-5520_TL-WN722N.html)
+* AP1: Android Wi-Fi Hotsport from a Nexus5 smartphone running CM13, 802.11n, DTIM count = 2, beacon interval = 100ms, DHCP: 192.168.43.0/24
+* AP2: [TP-LINK Archer C2] (http://www.tp-link.com.au/products/details/cat-9_Archer-C2.html)
+* Power Monitor: [Monsoon](https://www.msoon.com/LabEquipment/PowerMonitor/)
+
