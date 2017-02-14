@@ -75,6 +75,8 @@ Bugs:
 
 Power Monitor capture before second 625:
 
+[[images/ps_2_ok.png]]
+
 
 
 
