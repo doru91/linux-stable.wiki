@@ -42,29 +42,23 @@ Limitations:
 
 Bugs:
 
-1. there are cases when the NULL function is not ACK'ed for the second
-vif and this prevents the wifi card from entering PS mode. After PS
-is enabled (iw dev wlanX set power save on), make sure that /var/log/dmesg
-contains 'sdata2' string (or check ieee80211_tx_status in case the
-corresponding printk for 'sdata2' changes).
-
-2. The WiFi card should wake up at each 200ms for AP1 and each 200ms
-for AP2 (for catching beacons with the DTIM bit set). DTIM, TIM and
-nextbtt hardware timers are armed with these values but there are cases
-when the wake up behaviour does not respect the timings.
-
-[This file](https://drive.google.com/open?id=0B5SBH08PU_ChOV9iY2dDQ1ZFYjA) shows the output from /var/log/dmesg in the case of a mobile client with two virtual interfaces:
-* sdata1 (wlan4) connected to Access Point 1 (IP addresses in range 192.168.0.0/24)
-* sdata2 (rename11) connected to Access Point 2 (IP addresses in range 192.168.43.0/24, bssid 2)
-
-Let's analyze a random section from the dmesg output:
-
-
-
-
-
-3. After a time, the Power Monitor device shows that the card exists PS
-Mode but the dmesg logs shows that the card still captures traffic
-according to the hardware timers (e.g.: there are quiet periods when no
-data is received, still the power consumption of the card is high, as if
-PS mode would be disabled).
+ Bugs:
+    
+    1. there are cases when the NULL function is not ACK'ed for the second
+    vif and this prevents the wifi card from entering PS mode. After PS
+    is enabled (iw dev wlanX set power save on), make sure that /var/log/dmesg
+    contains 'sdata2' string (or check ieee80211_tx_status in case the
+    corresponding printk for 'sdata2' changes).
+    
+    2. The WiFi card should wake up at each 200ms for AP1 and each 200ms
+    for AP2 (for catching beacons with the DTIM bit set). DTIM, TIM and
+    nextbtt hardware timers are armed with these values but there are cases
+    when we miss some beacons. That's because we don't have a good estimation
+    for the TSF of the last received beacon. Maybe we could use a register
+    from AR9271 that holds the TSF of the last received becon?
+    
+    3. After a time, the Power Monitor device shows that the card exists PS
+    Mode but the dmesg logs shows that the card still captures traffic
+    according to the hardware timers (e.g.: there are quiet periods when no
+    data is received, still the power consumption of the card is high, as if
+    PS mode would be disabled).
