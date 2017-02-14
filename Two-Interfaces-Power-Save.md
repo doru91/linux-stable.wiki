@@ -77,6 +77,9 @@ Power Monitor capture before second 625:
 
 [[images/ps_2_ok.png]]
 
+Unexpected exit from PS mode after second 625:
+
+[[images/ps_2_nok.png]]
 
 
 
