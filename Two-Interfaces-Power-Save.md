@@ -71,6 +71,6 @@ Bugs:
 
 **Result interpretation**
 
-According to the dmesg log, around second 625, the Power Monitor devices shows that the WiFi card exits PS mode and stays in the AWAKE state all the time. However, after second 625 the dmesg log shows that the hardware timers are correctly armed and there are quiet periods when there is no RX traffic. 
+* Bug #3: According to the dmesg log, around second 625, the Power Monitor devices shows that the WiFi card exits PS mode and stays in the AWAKE state all the time. However, after second 625 the dmesg log shows that the hardware timers are correctly armed and there are quiet periods when there is no RX traffic.
 
 
