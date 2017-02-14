@@ -48,13 +48,13 @@ Bugs:
     
 3. After a time, the Power Monitor device shows that the card exists PS Mode but the dmesg logs shows that the card still captures traffic according to the hardware timers (e.g.: there are quiet periods when no data is received, still the power consumption of the card is high, as if PS mode would be disabled).
 
-In order to reproduce bug #3 I used the following test bed:
+**Test bed**
 * WiFi Dongle: [TP-LINK TL-WN722N](http://www.tp-link.com/us/products/details/cat-5520_TL-WN722N.html)
 * AP1: [TP-LINK Archer C2] (http://www.tp-link.com.au/products/details/cat-9_Archer-C2.html), DTIM count = 2, beacon interval = 100ms, DHCP: 192.168.0.0/24
 * AP2: Android Wi-Fi Hotsport from a Nexus5 smartphone running CM13, 802.11n, DTIM count = 2, beacon interval = 100ms, DHCP: 192.168.43.0/24
 * Power Monitor: [Monsoon](https://www.msoon.com/LabEquipment/PowerMonitor/)
 
-Scenario:
+**Scenario**
 * disable wpa_supplicant on the host (e.g.: sudo mv /sbin/wpa_supplicant /sbin/wpa_supplicant_temp + kill the existing wpa_supplicant process)
 * create two virtual interfaces in managed mode: wlan4 and rename8
 * connect wlan4 at AP1 (using wpa_supplicant from command line)
@@ -64,7 +64,7 @@ Scenario:
 * monitor WiFi card Power Consumption
 * capture 802.11 packets from air using Wireshark
 
-Results:
+**Results**
 * [dmesg log](https://drive.google.com/open?id=0B5SBH08PU_ChVmF3V1pXTWJiZE0)
 * [Power Monitor files](https://drive.google.com/open?id=0B5SBH08PU_ChZjYzR1lfQmF1YWM)
 * [Wireshark capture](https://drive.google.com/open?id=0B5SBH08PU_ChVU1JLXdXcG5qX00)
