@@ -51,6 +51,13 @@ Bugs:
 In order to reproduce bug #3 I used the following test bed:
 * WiFi Dongle: [TP-LINK TL-WN722N](http://www.tp-link.com/us/products/details/cat-5520_TL-WN722N.html)
 * AP1: Android Wi-Fi Hotsport from a Nexus5 smartphone running CM13, 802.11n, DTIM count = 2, beacon interval = 100ms, DHCP: 192.168.43.0/24
-* AP2: [TP-LINK Archer C2] (http://www.tp-link.com.au/products/details/cat-9_Archer-C2.html)
+* AP2: [TP-LINK Archer C2] (http://www.tp-link.com.au/products/details/cat-9_Archer-C2.html), DTIM count = 2, beacon interval = 100ms, DHCP: 192.168.0.0/24
 * Power Monitor: [Monsoon](https://www.msoon.com/LabEquipment/PowerMonitor/)
+
+Scenario:
+* create two virtual interfaces in managed mode: wlan4 and rename8
+* connect wlan4 at AP2 (using wpa_supplicant)
+* connect rename8 at AP1 (using wpa_supplicant)
+* enable PS mode (iw wlan4 set power save on -> this command will enable PS for both interfaces)
+
 
