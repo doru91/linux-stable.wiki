@@ -8,7 +8,7 @@ Power Save Support for ath9k_htc driver is buggy: RX wake-up is not properly imp
 
 ### Test Bed
 * WiFi Dongle: [TP-LINK TL-WN722N](http://www.tp-link.com/us/products/details/cat-5520_TL-WN722N.html)
-* AP: Android Wi-Fi Hotsport from a Nexus5 smartphone running CM13, 802.11n, DTIM count = 2, beacon interval = 100ms
+* AP: Android Wi-Fi Hotsport from a Nexus5 smartphone running CM13, 802.11n, DTIM count = 2, beacon interval = 100ms, SSID: AndroidAP, Password: iarbaeverde
 * Power Monitor: [Monsoon](https://www.msoon.com/LabEquipment/PowerMonitor/)
 
 ### Bug reproduction
