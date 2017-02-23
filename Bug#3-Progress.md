@@ -17,9 +17,11 @@ When the second interface is created, PS is automatically disabled and the Avera
 * dhclient on wlan4 (sudo dhcllient wlan4)
 * dhclient on rename27 (sudo dhclient rename27)
 * enable PS mode (iw wlan4 set power save on -> this command will enable PS for both interfaces)
-* Result: Average Power Consumption: **~380mW**
+* Result ([Monsoon Files (https://drive.google.com/open?id=0B5SBH08PU_ChNHYyQUVLTUFhbXc)]): Average Power Consumption: **~380mW**
 
 [[images/dhclient_ps.png]]
+
+* pings on wlan4 at 1s interval. Result: Average Power Consumption: 
 
 * log dmesg output in a file (while true; do sudo dmesg -c >> file; done)
 * monitor WiFi card Power Consumption
