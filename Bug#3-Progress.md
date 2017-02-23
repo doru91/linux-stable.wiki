@@ -1,6 +1,6 @@
-** Current implementation **
+**Current implementation**
 
-When the second interface is created, PS is automatically disabled and the Average Power Consumption is **~600mA**.
+When the second interface is created, PS is automatically disabled and the Average Power Consumption is **~600mW**.
 
 
 **Test bed**
@@ -17,7 +17,7 @@ When the second interface is created, PS is automatically disabled and the Avera
 * dhclient on wlan4 (sudo dhcllient wlan4)
 * dhclient on rename27 (sudo dhclient rename27)
 * enable PS mode (iw wlan4 set power save on -> this command will enable PS for both interfaces)
-* Result:
+* Result: Average Power Consumption: **~380mW**
 
 [[images/dhclient_ps.png]]
 
