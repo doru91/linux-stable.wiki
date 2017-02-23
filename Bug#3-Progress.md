@@ -14,6 +14,8 @@ When the second interface is created, PS is automatically disabled and the Avera
 * create two virtual interfaces in managed mode: wlan4 and rename27
 * connect wlan4 at AP1 (using wpa_supplicant from command line)
 * connect rename27 at AP2 (using wpa_supplicant from command line)
+* dhclient on wlan4 (sudo dhcllient wlan4)
+* dhclient on rename27 (sudo dhclient rename27)
 * enable PS mode (iw wlan4 set power save on -> this command will enable PS for both interfaces)
 * log dmesg output in a file (while true; do sudo dmesg -c >> file; done)
 * monitor WiFi card Power Consumption
