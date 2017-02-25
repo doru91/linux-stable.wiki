@@ -29,6 +29,8 @@ Result: Average Power Consumption: **~425mW** ([Monsoon Files] (https://drive.go
 * pings on wlan4 + pings on rename27 in parallel (card wakes up both for TX, then RX data)
 Result: Average Power Consumption: **~485mW** ([Monsoon Files] (https://drive.google.com/open?id=0B5SBH08PU_ChUVMxNFVXZTUxbEU))
 
+[[images/image_ps_2_double.png]]
+
 * log dmesg output in a file (while true; do sudo dmesg -c >> file; done)
 * monitor WiFi card Power Consumption
 * capture 802.11 packets from air using Wireshark
