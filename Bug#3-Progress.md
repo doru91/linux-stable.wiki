@@ -4,6 +4,7 @@ When the second interface is created, PS is automatically disabled and the Avera
 
 
 **Code version**
+
 Git head is at: https://github.com/doru91/linux-stable/commit/88d13870bb100bfa3945b1424387d1d90ade7fac
 The problem is that the card still exists PS mode out-of-nowhere but there are tests (1/20) when the card behaves correctly for a longer timer (e.g.: 15 minutes)
 
