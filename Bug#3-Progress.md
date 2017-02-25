@@ -22,7 +22,9 @@ When the second interface is created, PS is automatically disabled and the Avera
 [[images/dhclient_ps.png]]
 
 * pings on wlan4 at 1s interval (card wakes up both for transmitting data then for receiving data) 
-Result: Average Power Consumption: **~425mW** 
+Result: Average Power Consumption: **~425mW**
+
+[[images/ping_ps_2.png]] 
 
 * log dmesg output in a file (while true; do sudo dmesg -c >> file; done)
 * monitor WiFi card Power Consumption
