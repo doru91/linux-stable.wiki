@@ -3,11 +3,16 @@
 When the second interface is created, PS is automatically disabled and the Average Power Consumption is **~600mW**.
 
 
+**Code version**
+Git head is at: https://github.com/doru91/linux-stable/commit/88d13870bb100bfa3945b1424387d1d90ade7fac
+The problem is that the card still exists PS mode out-of-nowhere but there are tests (1/20) when the card behaves correctly for a longer timer (e.g.: 15 minutes)
+
 **Test bed**
 * WiFi Dongle: [TP-LINK TL-WN722N](http://www.tp-link.com/us/products/details/cat-5520_TL-WN722N.html)
 * AP1: [TP-LINK Archer C2] (http://www.tp-link.com.au/products/details/cat-9_Archer-C2.html), DTIM count = 2, beacon interval = 100ms, DHCP: 192.168.0.0/24, SSID: 2.4_mptcp, Password: iarbaeverde
 * AP2: Android Wi-Fi Hotsport from a Nexus5 smartphone running CM13, 802.11n, DTIM count = 2, beacon interval = 100ms, DHCP: 192.168.43.0/24, SSID: AndroidAP, Password: iarbaeverde
 * Power Monitor: [Monsoon](https://www.msoon.com/LabEquipment/PowerMonitor/)
+
 
 **Scenario**
 * disable wpa_supplicant on the host (e.g.: sudo mv /sbin/wpa_supplicant /sbin/wpa_supplicant_temp + kill the existing wpa_supplicant process)
