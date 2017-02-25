@@ -31,11 +31,5 @@ Result: Average Power Consumption: **~485mW** ([Monsoon Files] (https://drive.go
 
 [[images/image_ps_2_double.png]]
 
-* log dmesg output in a file (while true; do sudo dmesg -c >> file; done)
-* monitor WiFi card Power Consumption
-* capture 802.11 packets from air using Wireshark
-
-**Results**
-* [dmesg log](https://drive.google.com/open?id=0B5SBH08PU_ChVmF3V1pXTWJiZE0)
-* [Power Monitor files](https://drive.google.com/open?id=0B5SBH08PU_ChZjYzR1lfQmF1YWM)
-* [Wireshark capture](https://drive.google.com/open?id=0B5SBH08PU_ChVU1JLXdXcG5qX00)
+* [dmesg_log] (https://drive.google.com/open?id=0B5SBH08PU_ChaWdYMVZsYkZlVVE) (while true; do sudo dmesg -c >> file; done)
+* [Wireshark capture] (https://drive.google.com/open?id=0B5SBH08PU_ChNVRnN0pzZEpTREU)
