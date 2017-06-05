@@ -91,6 +91,8 @@ CAB_TIMEOUT=40ms; and dynamic_ps_timeout=10ms; pings at 1 second interval genera
 
 [[images/timeout3.png]]
 
+From the Wireshark capture we can notice that between the ping reply packet and the NULL function are 40s, which is the dynamic_ps_timeout. 
+
 **1. Ping RTT**
 
 
