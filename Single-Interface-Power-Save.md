@@ -40,6 +40,7 @@ If we correctly arm the hardware timers ([commit](https://github.com/doru91/linu
 **1. Awake time**
 
 The awake time can be configured in two ways:
+
 a. directly writing in MAC_PCU_SLP1/MAC_PCU_SLP2 registers.
 b. using the dynamic_ps_timeout timer which clears/sets the RTC Force Wake register on timeout
 
