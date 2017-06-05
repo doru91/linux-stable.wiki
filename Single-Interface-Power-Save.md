@@ -98,7 +98,7 @@ The main problems seems to be that the Power Monitor capture shows that the card
 Same testbed from the above test.
 dynamic_ps_timeout=10ms; pings at 0.1 second interval generated from Linux AP to WiFi Dongle: 
 
-uberap1:/home/mvochin# ping -i 0.1 10.10.1.85
+uberap1:/home/mvochin: ping -i 0.1 10.10.1.85
 PING 10.10.1.85 (10.10.1.85) 56(84) bytes of data.
 --------------------------------------------------
 --- 10.10.1.85 ping statistics ---
