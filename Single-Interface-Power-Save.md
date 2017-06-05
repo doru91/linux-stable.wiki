@@ -67,7 +67,8 @@ _Tests_
 * Power Monitor: [Monsoon](https://www.msoon.com/LabEquipment/PowerMonitor/)
 
 From out tests it seems that as long as the RTC Force Wake is set the CAB_TIMEOUT value has no effect. 
-E.g.: CAB_TIMEOUT=40ms; and dynamic_ps_timeout=80ms; pings at 1 second interval generated from Linux AP to WiFi Dongle: 
+
+Example 1.: CAB_TIMEOUT=40ms; and dynamic_ps_timeout=80ms; pings at 1 second interval generated from Linux AP to WiFi Dongle: 
 
 [[images/timeout_crop.png]]
 
@@ -76,6 +77,17 @@ From the Wireshark capture we can notice that between the ping reply packet and 
 The main problems seems to be that the [Power Monitor capture](https://drive.google.com/open?id=0B5SBH08PU_ChaXg4QWhQSDI5MVE) shows that the card stays awake ~160ms for a ping-request->ping-reply exchange, while we expected to stay awake: x milliseconds for capturing the beacon with the TIM set, y milliseconds for receiving the ping request and generating the ping reply + dynamic_ps_timeout milliseconds. In our case x+y ~= 80ms which is huge.
 
 [[images/timeout_monsoon.png]]
+
+Example 2: CAB_TIMEOUT=40ms; and dynamic_ps_timeout=40ms; pings at 1 second interval generated from Linux AP to WiFi Dongle: 
+
+[[images/timeout2_crop.png]]
+
+From the Wireshark capture we can notice that between the ping reply packet and the NULL function are 40s, which is the dynamic_ps_timeout. Full wireshark capture can be found [here](https://drive.google.com/open?id=0B5SBH08PU_ChX0tXOGsxal82a1E)
+
+The main problems seems to be that the [Power Monitor capture](https://drive.google.com/open?id=0B5SBH08PU_ChUDJtR1VKVGxBOTA) shows that the card stays awake ~100ms for a ping-request->ping-reply exchange, while we expected to stay awake: x milliseconds for capturing the beacon with the TIM set, y milliseconds for receiving the ping request and generating the ping reply + dynamic_ps_timeout milliseconds. In our case x+y ~= 60ms which is huge.
+
+[[images/timeout2_monsoon.png]]
+
 
 
 
