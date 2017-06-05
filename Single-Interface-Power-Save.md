@@ -41,8 +41,8 @@ If we correctly arm the hardware timers ([commit](https://github.com/doru91/linu
 
 The awake time can be configured in two ways:
 
-* directly writing in MAC_PCU_SLP1/MAC_PCU_SLP2 registers
-* using the dynamic_ps_timeout timer which clears/sets the RTC Force Wake register on timeout
+1. directly writing in MAC_PCU_SLP1/MAC_PCU_SLP2 registers
+2. using the dynamic_ps_timeout timer which clears/sets the RTC Force Wake register on timeout
 
 According to the datasheet, section 6.11.31, there are two registers that controls how much the card stays awake after a beacon/data frame is received:
 
