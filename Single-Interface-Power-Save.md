@@ -35,27 +35,13 @@ If we correctly arm the hardware timers ([commit](https://github.com/doru91/linu
 
 [[images/ps_ok_single.png]]
 
-
-### Power Save Algorithm -Detailed Descprition
-
-The Power Save Algorithm for the Wi-Fi card is split in two large subsystems:
-* MAC 80211 Power Save Algorithm
-* ath9k_htc Power Save Algorithm
-
-
-## MAC 80211 Power Save Algorithm
-
-
-
-
-
 ### Issues
 
-## Awake time
+**1. Awake time**
 
 If no data is received for a period of [dynamic_ps_timeout](http://elixir.free-electrons.com/linux/latest/source/include/net/mac80211.h#L1347), then the chip goes to sleep: first it sends a NULL frame with the PWR MGT BIT set then it waits for its ACK before going to sleep.
 
-
+This behavior is controlled by the [dynamic_ps_timer](http://elixir.free-electrons.com/linux/latest/source/net/mac80211/main.c#L634) which triggers the [ieee80211_dynamic_ps_enable_work] (http://elixir.free-electrons.com/linux/latest/source/net/mac80211/mlme.c#L1535) workqueue.
 
 
 
