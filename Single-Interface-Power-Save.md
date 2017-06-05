@@ -66,7 +66,8 @@ _Tests with no data transmitted_
 * AP: Linux AP, DTIM count = 2, beacon interval = 100ms, SSID: uberAP1, No Password
 * Power Monitor: [Monsoon](https://www.msoon.com/LabEquipment/PowerMonitor/)
 
-From out tests it seems that as long as the RTC Force Wake is set the CAB_TIMEOUT value has no effect. E.g.: the CAB_TIMEOUT is configured with 20ms but, after 20ms from previous CAB, if the RTC Force Wake is stil set the chip does not enter to sleep.
+From out tests it seems that as long as the RTC Force Wake is set the CAB_TIMEOUT value has no effect. 
+E.g.: CAB_TIMEOUT=40ms; and dynamic_ps_timeout=80ms
 
 
 
