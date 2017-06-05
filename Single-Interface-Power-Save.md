@@ -123,7 +123,7 @@ rtt min/avg/max/mdev = 0.832/144.368/394.880/86.750 ms, pipe 22
 
 For a single ping-request->ping-reply exchange the Power Monitor capture shows that the card stays awake around 40ms:
 
-[[images/timeout4.png]]
+[[images/timeout_4.png]]
 
 
 
