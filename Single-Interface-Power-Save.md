@@ -60,14 +60,23 @@ This behavior is controlled by the [dynamic_ps_timer](http://elixir.free-electro
 
 ***
 
-_Tests with no data transmitted_
+_Tests_
 
 * WiFi Dongle: [TP-LINK TL-WN722N](http://www.tp-link.com/us/products/details/cat-5520_TL-WN722N.html)
 * AP: Linux AP, DTIM count = 2, beacon interval = 100ms, SSID: uberAP1, No Password
 * Power Monitor: [Monsoon](https://www.msoon.com/LabEquipment/PowerMonitor/)
 
 From out tests it seems that as long as the RTC Force Wake is set the CAB_TIMEOUT value has no effect. 
-E.g.: CAB_TIMEOUT=40ms; and dynamic_ps_timeout=80ms
+E.g.: CAB_TIMEOUT=40ms; and dynamic_ps_timeout=80ms; pings at 1 second interval generated from Linux AP to WiFi Dongle: 
+
+[[images/timeout_crop.png]]
+
+Full wireshark capture can be found [here](https://drive.google.com/open?id=0B5SBH08PU_ChN19VdmIySzFEdE0).
+
+The main problems seems to be that the [Power Monitor capture](https://drive.google.com/open?id=0B5SBH08PU_ChaXg4QWhQSDI5MVE) shows that the card stays awake ~160ms for a ping-request->ping-reply exchange, while we expected to stay awake: x milliseconds for capturing the beacon with the TIM set, y milliseconds for receiving the ping request and generating the ping reply + dynamic_ps_timeout milliseconds. In our case x+y ~= 80ms which is huge.
+
+
+
 
 
 
