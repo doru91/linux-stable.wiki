@@ -51,6 +51,7 @@ According to the datasheet, section 6.11.31, there are two registers that contro
 * BEACON_TIMEOUT - Time in TU that the PCU waits for a beacon after waking up. If this time expires, the PCU woke due to SLP_NEXT_DTIM, and SLP_ASSUME_DTIM is active, then it assumes the beacon was missed and goes directly to watching for CAB. Otherwise when this time expires, the beacon powersave state returns to idle.
 These registers are set inside [ath9k_hw_set_sta_beacon_timers](http://elixir.free-electrons.com/linux/v4.9/source/drivers/net/wireless/ath/ath9k/hw.c#L2320).
 
+
 _Second Method_
 
 If no data is received for a period of [dynamic_ps_timeout](http://elixir.free-electrons.com/linux/latest/source/include/net/mac80211.h#L1347), then the chip goes to sleep: first it sends a NULL frame with the PWR MGT BIT set then it waits for its ACK before going to sleep.
