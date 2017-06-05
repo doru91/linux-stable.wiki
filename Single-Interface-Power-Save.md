@@ -100,7 +100,7 @@ dynamic_ps_timeout=10ms; pings at 0.1 second interval generated from Linux AP to
 
 uberap1:/home/mvochin: ping -i 0.1 10.10.1.85
 PING 10.10.1.85 (10.10.1.85) 56(84) bytes of data.
---------------------------------------------------
+
 --- 10.10.1.85 ping statistics ---
 257 packets transmitted, 255 received, 0% packet loss, time 26629ms
 rtt min/avg/max/mdev = 85.978/193.638/293.877/57.805 ms, pipe 3
