@@ -41,10 +41,8 @@ If we correctly arm the hardware timers ([commit](https://github.com/doru91/linu
 
 The awake time can be configured in two ways:
 
-a. directly writing in MAC_PCU_SLP1/MAC_PCU_SLP2 registers.
-b. using the dynamic_ps_timeout timer which clears/sets the RTC Force Wake register on timeout
-
-a. According to the datasheet, section 6.11.31, there are two registers that controls how much the card stays awake after a beacon/data frame is received:
+* directly writing in MAC_PCU_SLP1/MAC_PCU_SLP2 registers
+According to the datasheet, section 6.11.31, there are two registers that controls how much the card stays awake after a beacon/data frame is received:
 
 * CAB_TIMEOUT - Time in TU that the PCU waits for CAB after receiving the beacon or the previous CAB, insuring that if no CAB is received after the beacon is received or if a long gap occurs between CABs, the CAB powersave state returns to idle
 
@@ -52,8 +50,8 @@ a. According to the datasheet, section 6.11.31, there are two registers that con
 
 These registers are set inside [ath9k_hw_set_sta_beacon_timers](http://elixir.free-electrons.com/linux/v4.9/source/drivers/net/wireless/ath/ath9k/hw.c#L2320).
 
-
-b. If no data is received for a period of [dynamic_ps_timeout](http://elixir.free-electrons.com/linux/latest/source/include/net/mac80211.h#L1347), then the chip goes to sleep: first it sends a NULL frame with the PWR MGT BIT set then it waits for its ACK before going to sleep.
+* using the dynamic_ps_timeout timer which clears/sets the RTC Force Wake register on timeout
+If no data is received for a period of [dynamic_ps_timeout](http://elixir.free-electrons.com/linux/latest/source/include/net/mac80211.h#L1347), then the chip goes to sleep: first it sends a NULL frame with the PWR MGT BIT set then it waits for its ACK before going to sleep.
 
 This behavior is controlled by the [dynamic_ps_timer](http://elixir.free-electrons.com/linux/latest/source/net/mac80211/main.c#L634) which triggers the [ieee80211_dynamic_ps_enable_work](http://elixir.free-electrons.com/linux/latest/source/net/mac80211/mlme.c#L1535) workqueue. Once the NULL frame is ACKed, [ieee80211_hw_config](http://elixir.free-electrons.com/linux/latest/source/net/mac80211/mlme.c#L1600) is called with the flag IEEE80211_CONF_CHANGE_PS. From MAC80211 layer, the control is passed to the ath9k_htc: inside [ath9k_set_power_network_sleep](http://elixir.free-electrons.com/linux/v4.5/source/drivers/net/wireless/ath/ath9k/hw.c#L2087) the RTC force wake bit is cleared to allow the mac to go to sleep (see also section 6.9.4 from [AR9271 datasheet](http://www.cqham.ru/forum/attachment.php?attachmentid=155133&d=1383397504)).
 
