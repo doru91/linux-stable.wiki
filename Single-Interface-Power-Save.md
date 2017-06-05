@@ -71,9 +71,11 @@ E.g.: CAB_TIMEOUT=40ms; and dynamic_ps_timeout=80ms; pings at 1 second interval 
 
 [[images/timeout_crop.png]]
 
-Full wireshark capture can be found [here](https://drive.google.com/open?id=0B5SBH08PU_ChN19VdmIySzFEdE0).
+From the Wireshark capture we can notice that between the ping reply packet and the NULL function are 80s, which is the dynamic_ps_timeout. Full wireshark capture can be found [here](https://drive.google.com/open?id=0B5SBH08PU_ChN19VdmIySzFEdE0).
 
 The main problems seems to be that the [Power Monitor capture](https://drive.google.com/open?id=0B5SBH08PU_ChaXg4QWhQSDI5MVE) shows that the card stays awake ~160ms for a ping-request->ping-reply exchange, while we expected to stay awake: x milliseconds for capturing the beacon with the TIM set, y milliseconds for receiving the ping request and generating the ping reply + dynamic_ps_timeout milliseconds. In our case x+y ~= 80ms which is huge.
+
+[[images/timeout_monsoon.png]]
 
 
 
