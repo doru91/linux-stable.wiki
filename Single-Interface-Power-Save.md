@@ -115,7 +115,7 @@ However, this lower limit for RTT is kept when we generate pings at [1ms](https:
 
 ***
 
-Once we set the dynamic_ps_timeout to 15ms, the behavior is the expected one for pings generated at 10ms interval (we can see pings with very low RTT):
+Once we set the dynamic_ps_timeout to 15ms, the behavior is the [expected one](https://drive.google.com/open?id=0B5SBH08PU_ChVW53U05wZ0FsZ2c) for pings generated at 10ms interval (we can see pings with very low RTT):
 
 --- 10.10.1.85 ping statistics ---
 693 packets transmitted, 677 received, 2% packet loss, time 10345ms
