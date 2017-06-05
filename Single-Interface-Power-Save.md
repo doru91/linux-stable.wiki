@@ -89,7 +89,7 @@ The main problems seems to be that the [Power Monitor capture](https://drive.goo
 **Example 3**:
 CAB_TIMEOUT=40ms; and dynamic_ps_timeout=10ms; pings at 1 second interval generated from Linux AP to WiFi Dongle: 
 
-[[images/timeout3_monsoon.png]]
+[[images/timeout3.png]]
 
 **1. Ping RTT**
 
