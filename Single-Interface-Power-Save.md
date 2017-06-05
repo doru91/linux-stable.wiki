@@ -35,7 +35,7 @@ If we correctly arm the hardware timers ([commit](https://github.com/doru91/linu
 
 [[images/ps_ok_single.png]]
 
-### Issues
+### Analysis
 
 **1. Awake time**
 
@@ -43,6 +43,7 @@ The awake time is configured in two ways:
 
 1. directly writing in MAC_PCU_SLP1/MAC_PCU_SLP2 registers. This mechanism is triggered at driver level.
 2. using the dynamic_ps_timeout timer which clears/sets the RTC Force Wake register on timeout. This mechanism is triggered at mac80211 level.
+This methods are not mutually exclusive.
 
 _First method_
 
@@ -65,7 +66,7 @@ _Tests with no data transmitted_
 * AP: Linux AP, DTIM count = 2, beacon interval = 100ms, SSID: uberAP1, No Password
 * Power Monitor: [Monsoon](https://www.msoon.com/LabEquipment/PowerMonitor/)
 
-We configured different values for CAB_TIMEOUT and BEACON_TIMEOUT (starting with 10ms until 50ms) but in all cases the Power Monitor capture shows that the card stays awake just for ~20ms.
+From out tests it seems that as long as the RTC Force Wake is set the CAB_TIMEOUT value has no effect. E.g.: the CAB_TIMEOUT is configured with 20ms but, after 20ms from previous CAB, if the RTC Force Wake is stil set the chip does not enter to sleep.
 
 
 
