@@ -93,7 +93,26 @@ CAB_TIMEOUT=40ms; and dynamic_ps_timeout=10ms; pings at 1 second interval genera
 
 The main problems seems to be that the Power Monitor capture shows that the card stays awake ~40ms for a ping-request->ping-reply exchange, while we expected to stay awake: x milliseconds for capturing the beacon with the TIM set, y milliseconds for receiving the ping request and generating the ping reply + dynamic_ps_timeout milliseconds. In our case x+y ~= 30ms which is huge.
 
-**1. Ping RTT**
+**2. Ping RTT**
+
+Same testbed from the above test.
+dynamic_ps_timeout=10ms; pings at 0.1 second interval generated from Linux AP to WiFi Dongle: 
+
+uberap1:/home/mvochin# ping -i 0.1 10.10.1.85
+PING 10.10.1.85 (10.10.1.85) 56(84) bytes of data.
+--------------------------------------------------
+--- 10.10.1.85 ping statistics ---
+257 packets transmitted, 255 received, 0% packet loss, time 26629ms
+rtt min/avg/max/mdev = 85.978/193.638/293.877/57.805 ms, pipe 3
+
+Full statistics can be found [here](https://drive.google.com/open?id=0B5SBH08PU_ChaGhSWlhUcXpqVGs)
+
+The main issue here is that the lower limit for RTT is ~DTIM/2. The upper limit for RTT is ~DTIM*1.5: looking in the [Wireshark trace 1](https://drive.google.com/open?id=0B5SBH08PU_ChZVg2aVduSmFtVnM) and [Wireshark trace 2](https://drive.google.com/open?id=0B5SBH08PU_Cha1pKa0xzMDJoaEE) the DTIM*1.5 value is explained by the next behavior: the AP generates a ping request packet but this packet can't be sent into the air because the client is asleep. So the AP has to wait a few milliseconds until the next beacon is generated and the TIM is set. The client does not see the first beacon but the second one (DTIM == 200). So the RTT==DTIM+delay waiting for the first beacon after ping request to be generated.
+
+Regarding the lower limit for the RTT, we would have expected to be very low, a few milliseconds: once the client wakes up we should be able to send directly a ping request. However, the client wakes up for a very short amount of time (10ms) and we generate ping requests at 100ms. When the client wakes up, we send just the buffered data and it might be that we're not generating any ping request while the client is awake.
+
+
+
 
 
 
