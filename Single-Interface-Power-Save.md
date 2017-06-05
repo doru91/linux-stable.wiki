@@ -35,6 +35,13 @@ If we correctly arm the hardware timers ([commit](https://github.com/doru91/linu
 
 [[images/ps_ok_single.png]]
 
+### Issues
+
+## Awake time
+
+If no data is received for a period of [dynamic_ps_timeout](http://elixir.free-electrons.com/linux/latest/source/include/net/mac80211.h#L1347), then the chip goes to sleep: first it sends a NULL frame with the PWR MGT BIT set then it waits for its ACK before going to sleep.
+
+
 
 
 
