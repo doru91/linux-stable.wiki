@@ -68,7 +68,7 @@ _Tests_
 
 From out tests it seems that as long as the RTC Force Wake is set the CAB_TIMEOUT value has no effect. 
 
-Example 1.: CAB_TIMEOUT=40ms; and dynamic_ps_timeout=80ms; pings at 1 second interval generated from Linux AP to WiFi Dongle: 
+Example 1: CAB_TIMEOUT=40ms; and dynamic_ps_timeout=80ms; pings at 1 second interval generated from Linux AP to WiFi Dongle: 
 
 [[images/timeout_crop.png]]
 
