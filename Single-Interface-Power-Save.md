@@ -59,6 +59,13 @@ This behavior is controlled by the [dynamic_ps_timer](http://elixir.free-electro
 
 ***
 
+_Tests with no data transmitted_
+
+* WiFi Dongle: [TP-LINK TL-WN722N](http://www.tp-link.com/us/products/details/cat-5520_TL-WN722N.html)
+* AP: Linux AP, DTIM count = 2, beacon interval = 100ms, SSID: uberAP1, No Password
+* Power Monitor: [Monsoon](https://www.msoon.com/LabEquipment/PowerMonitor/)
+
+We configured different values for CAB_TIMEOUT and BEACON_TIMEOUT (starting with 10ms until 50ms) but in all cases the Power Monitor capture shows that the card stays awake just for ~20ms.
 
 
 
