@@ -111,6 +111,8 @@ The main issue here is that the lower limit for RTT is ~DTIM/2. The upper limit 
 
 Regarding the lower limit for the RTT, we would have expected to be very low, a few milliseconds: once the client wakes up we should be able to send directly a ping request. However, the client wakes up for a very short amount of time (10ms) and we generate ping requests at 100ms. When the client wakes up, we send just the buffered data and it might be that we're not generating any ping request while the client is awake.
 
+However, this lower limit for RTT is kept when we generate pings at [1ms](https://drive.google.com/open?id=0B5SBH08PU_CheGh6cm5Wc2ZQMjg) interval. 
+
 
 
 
